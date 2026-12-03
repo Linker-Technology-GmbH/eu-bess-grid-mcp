@@ -28,13 +28,13 @@ Every tool strictly declares `readOnlyHint: true`, `destructiveHint: false`, `id
 
 ### Option 1 · Remote Streamable HTTP (Zero Install)
 
-Endpoint: `https://eu-bess-grid-mcp.pages.dev/mcp`
+Endpoint: `https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp`
 
 ```json
 {
   "mcpServers": {
     "eu-bess-grid": {
-      "url": "https://eu-bess-grid-mcp.pages.dev/mcp"
+      "url": "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp"
     }
   }
 }
@@ -43,7 +43,7 @@ Endpoint: `https://eu-bess-grid-mcp.pages.dev/mcp`
 Quick `curl` verification:
 
 ```bash
-curl -s -X POST "https://eu-bess-grid-mcp.pages.dev/mcp" \
+curl -s -X POST "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```

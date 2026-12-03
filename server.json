@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://eu-bess-grid-mcp.pages.dev/mcp"
+      "url": "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp"
     }
   ]
 }
