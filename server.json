@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Linker-Technology-GmbH/eu-bess-grid-mcp",
   "title": "EU C&I BESS Grid Compliance & Datasheet Reference",
-  "description": "Read-only European C&I battery energy storage (30 kW to 5 MWh) grid compliance rules (VDE-AR-N 4105/4110, DE/AT/CH/DK, CN 2026/ADR), OEM datasheet specs, and released inverter-battery compatibility checks.",
+  "description": "Read-only EU C&I BESS (30 kW-5 MWh) grid rules (VDE 4105/4110), CN 2026/ADR & OEM specs.",
   "version": "1.0.0",
   "websiteUrl": "https://de-linker.com/eu-grid-compliance/",
   "repository": {
