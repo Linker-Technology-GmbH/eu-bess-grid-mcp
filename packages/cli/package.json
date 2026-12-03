@@ -1,0 +1,42 @@
+{
+  "name": "@linker-technology/eu-bess-grid-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Read-only MCP server for European C&I battery energy storage (30 kW to 5 MWh): VDE-AR-N 4105/4110 thresholds, DE/AT/CH/DK boundaries, EU CN 2026 & ADR codes, OEM datasheet specs, and inverter-battery compatibility.",
+  "mcpName": "io.github.Linker-Technology-GmbH/eu-bess-grid-mcp",
+  "bin": {
+    "eu-bess-grid-mcp": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bess",
+    "battery-storage",
+    "energy-storage",
+    "vde-ar-n-4105",
+    "vde-ar-n-4110",
+    "europe",
+    "germany",
+    "commercial-storage",
+    "epc",
+    "solar"
+  ],
+  "author": "Linker Technology GmbH <chester@de-linker.com>",
+  "license": "MIT",
+  "homepage": "https://de-linker.com/eu-grid-compliance/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp/issues"
+  }
+}
