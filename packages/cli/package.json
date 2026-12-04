@@ -1,6 +1,6 @@
 {
   "name": "@linker-technology/eu-bess-grid-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Read-only MCP server for European C&I battery energy storage (30 kW to 5 MWh): VDE-AR-N 4105/4110 thresholds, DE/AT/CH/DK boundaries, EU CN 2026 & ADR codes, OEM datasheet specs, and inverter-battery compatibility.",
   "mcpName": "io.github.Linker-Technology-GmbH/eu-bess-grid-mcp",

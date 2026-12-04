@@ -1,10 +1,18 @@
 // Pure-ESM zero-dependency MCP Server Core for European C&I BESS (30 kW to 5 MWh)
 // Maintained by Linker Technology GmbH (Barleben, Germany) - https://de-linker.com/
 
+import {
+  OFFLINE_CSV_GRID_RULES,
+  OFFLINE_CSV_VDE_THRESHOLDS,
+  OFFLINE_CSV_CN_ADR,
+  OFFLINE_SITEMAP_XML,
+  OFFLINE_FEED_JSON,
+} from "./offline-fallback.js";
+
 export const SERVER_INFO = {
   name: "io.github.Linker-Technology-GmbH/eu-bess-grid-mcp",
   title: "EU C&I BESS Grid Compliance & Datasheet Reference",
-  version: "1.0.0",
+  version: "1.1.0",
   websiteUrl: "https://de-linker.com/eu-grid-compliance/",
   repositoryUrl: "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp",
   zenodoDoi: "https://doi.org/10.5281/zenodo.24770020",
@@ -14,6 +22,8 @@ export const SERVER_INFO = {
 
 export const PROTOCOL_VERSION = "2025-03-26";
 export const CACHE_TTL_SECONDS = 21600; // 6 hours edge/memory cache
+export const FETCH_TIMEOUT_MS = 3500; // Prevent cold-start stalls when upstream is slow/blocked
+const FALLBACK_RETRY_SECONDS = 900; // Retry upstream after 15 min when running on offline bundle
 
 const UPSTREAM = {
   feed: "https://de-linker.com/wp-json/linker/v1/engineering-feed",
@@ -209,6 +219,10 @@ export const RESOURCES = [
 // In-memory cache (per isolate / CLI process) paired with optional Cloudflare caches.default
 const memCache = new Map();
 
+export function clearMemoryCache() {
+  memCache.clear();
+}
+
 export function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -258,11 +272,19 @@ export function parseCsv(text) {
   });
 }
 
-async function fetchCachedText(url) {
+async function fetchCachedText(url, fallbackText = null) {
   const now = Date.now();
   const hit = memCache.get(url);
   if (hit && now - hit.ts < CACHE_TTL_SECONDS * 1000) {
     return hit.text;
+  }
+
+  const forceOffline =
+    typeof process !== "undefined" &&
+    Boolean(process?.env && process.env.EU_BESS_OFFLINE === "1");
+  if (forceOffline && fallbackText !== null) {
+    memCache.set(url, { text: fallbackText, ts: now });
+    return fallbackText;
   }
 
   // Cloudflare Workers edge cache when running on Workers/Pages
@@ -282,10 +304,13 @@ async function fetchCachedText(url) {
     }
   }
 
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS) : null;
   try {
     const resp = await fetch(url, {
+      signal: controller ? controller.signal : undefined,
       headers: {
-        "User-Agent": "Linker-EU-BESS-Grid-MCP/1.0 (+https://de-linker.com/eu-grid-compliance/)",
+        "User-Agent": "Linker-EU-BESS-Grid-MCP/1.1 (+https://de-linker.com/eu-grid-compliance/)",
         Accept: "application/json, text/plain, application/xml, */*",
       },
     });
@@ -313,7 +338,16 @@ async function fetchCachedText(url) {
     return text;
   } catch (err) {
     if (hit) return hit.text;
+    if (fallbackText !== null) {
+      memCache.set(url, {
+        text: fallbackText,
+        ts: now - (CACHE_TTL_SECONDS - FALLBACK_RETRY_SECONDS) * 1000,
+      });
+      return fallbackText;
+    }
     throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
@@ -364,11 +398,11 @@ function resolveProductUrls(product, sitemapUrls) {
 
 export async function loadDataBundle() {
   const [feedText, sitemapText, gridRulesText, vdeText, cnAdrText] = await Promise.all([
-    fetchCachedText(UPSTREAM.feed),
-    fetchCachedText(UPSTREAM.sitemap),
-    fetchCachedText(UPSTREAM.gridRulesCsv),
-    fetchCachedText(UPSTREAM.vdeThresholdsCsv),
-    fetchCachedText(UPSTREAM.cnAdrCsv),
+    fetchCachedText(UPSTREAM.feed, OFFLINE_FEED_JSON),
+    fetchCachedText(UPSTREAM.sitemap, OFFLINE_SITEMAP_XML),
+    fetchCachedText(UPSTREAM.gridRulesCsv, OFFLINE_CSV_GRID_RULES),
+    fetchCachedText(UPSTREAM.vdeThresholdsCsv, OFFLINE_CSV_VDE_THRESHOLDS),
+    fetchCachedText(UPSTREAM.cnAdrCsv, OFFLINE_CSV_CN_ADR),
   ]);
 
   const feed = JSON.parse(feedText);
@@ -740,6 +774,84 @@ export async function executeTool(name, args = {}) {
   }
 
   throw new Error(`Unknown tool: ${name}`);
+}
+
+export async function queryCompatibilityRest(args = {}) {
+  if (args.inverter_query && String(args.inverter_query).trim()) {
+    return executeTool("check_inverter_battery_pairing", args);
+  }
+  const data = await loadDataBundle();
+  const lang = args.lang === "de" ? "de" : "en";
+  const links = buildLinks(lang);
+  const batQ = args.battery_query ? String(args.battery_query).trim() : "";
+  const batNorm = norm(batQ);
+  const limit = Math.min(Math.max(Number(args.limit) || 25, 1), 100);
+
+  const matchedPairs = data.commercialPairs
+    .filter((pair) => {
+      if (!batNorm && pair.verdict !== "released") return false;
+      if (!batNorm) return true;
+      const batProd = data.productById.get(pair.battery_product_id);
+      const batHay = norm(
+        `${pair.battery || ""} ${batProd?.brand || ""} ${batProd?.model || ""} ${batProd?.sku || ""}`
+      );
+      return batHay.includes(batNorm) || batNorm.includes(norm(batProd?.model || ""));
+    })
+    .sort((a, b) => (a.verdict === "released" ? -1 : 1) - (b.verdict === "released" ? -1 : 1))
+    .slice(0, limit)
+    .map((pair) => {
+      const invProd = data.productById.get(pair.inverter_product_id);
+      const batProd = data.productById.get(pair.battery_product_id);
+      return {
+        inverter: invProd?.model || pair.inverter || String(pair.inverter_product_id),
+        inverter_brand: invProd?.brand || "unknown",
+        battery: batProd?.model || pair.battery || String(pair.battery_product_id),
+        battery_brand: batProd?.brand || "unknown",
+        verdict: pair.verdict,
+        modules: pair.modules || null,
+        accessories: pair.accessories || [],
+        conditions: (pair.conditions || []).map((c) => c[lang] || c.en || c.de || ""),
+        cited_documents: (pair.documents || []).slice(0, 4),
+        inverter_url: invProd ? resolveProductUrls(invProd, data.sitemapUrls).en_url : null,
+        battery_url: batProd ? resolveProductUrls(batProd, data.sitemapUrls).en_url : null,
+      };
+    });
+
+  const commercialModels = data.commercialProducts.map((p) => p.model);
+  const commercialReqs = data.requirements
+    .filter((req) => {
+      if (!req.inverter) return false;
+      try {
+        const rx = new RegExp(req.inverter, "i");
+        return commercialModels.some((m) => rx.test(m));
+      } catch {
+        return false;
+      }
+    })
+    .slice(0, 20)
+    .map((req) => ({
+      kind: req.kind,
+      included_in_box: Boolean(req.included),
+      inverter_pattern: req.inverter,
+      accessories: req.accessories || [],
+      conditions: (req.conditions || []).map((c) => c[lang] || c.en || c.de || ""),
+      cited_documents: (req.documents || []).slice(0, 3),
+    }));
+
+  return {
+    scope: "Commercial C&I Two-Way Inverter-Battery Compatibility & Mandatory Accessory Summary",
+    query: { inverter_query: null, battery_query: batQ || null, lang, limit },
+    pairings_found: matchedPairs.length,
+    pairings: matchedPairs,
+    mandatory_requirements: commercialReqs,
+    disclaimer:
+      "Summary defaults to released commercial pairings when inverter_query is omitted. Pass ?inverter_query=GW50K-ET-10 for model-specific released and not_released records.",
+    authoritative_references: {
+      compatibility_matrix: links.compatibility_matrix,
+      commercial_storage_hub: links.commercial_storage,
+      project_engineering_desk: `${links.contact_email} | ${links.project_quote_desk}`,
+    },
+  };
 }
 
 export async function readResource(uri) {

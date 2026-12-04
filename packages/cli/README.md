@@ -15,7 +15,7 @@ Read-only Model Context Protocol (MCP) server for **European commercial & indust
 }
 ```
 
-Zero API keys required. Set `EU_BESS_MCP_URL` optionally to forward through a hosted Streamable HTTP endpoint.
+Zero API keys required. Includes a bundled offline CC-BY-4.0 CSV & commercial compatibility snapshot (`lib/offline-fallback.js`) with a 3.5 s upstream timeout so `npx` starts reliably behind restricted networks (`EU_BESS_OFFLINE=1` forces pure offline mode). Set `EU_BESS_MCP_URL` optionally to forward through a hosted Streamable HTTP endpoint.
 
 ## Read-Only Engineering Tools
 

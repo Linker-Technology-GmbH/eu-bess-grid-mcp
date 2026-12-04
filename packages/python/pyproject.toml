@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eu-bess-grid-mcp"
+version = "1.1.0"
+description = "Read-only stdio MCP bridge for European C&I battery energy storage (30 kW to 5 MWh): VDE-AR-N 4105/4110, DE/AT/CH/DK grid rules, EU CN 2026/ADR codes, and OEM compatibility."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Linker Technology GmbH", email = "chester@de-linker.com" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "bess",
+  "battery-storage",
+  "energy-storage",
+  "vde-ar-n-4105",
+  "vde-ar-n-4110",
+  "europe",
+  "germany",
+  "commercial-storage",
+  "epc",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://de-linker.com/eu-grid-compliance/"
+Documentation = "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/docs"
+Repository = "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp"
+Issues = "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp/issues"
+
+[project.scripts]
+eu-bess-grid-mcp = "eu_bess_grid_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eu_bess_grid_mcp"]

@@ -1,9 +1,9 @@
 {
   "name": "eu-bess-grid-mcp-workspace",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Public read-only EU C&I BESS (30 kW to 5 MWh) grid compliance, CN 2026/ADR, and OEM datasheet MCP server by Linker Technology GmbH.",
+  "description": "Public read-only EU C&I BESS (30 kW to 5 MWh) grid compliance, CN 2026/ADR, and OEM datasheet MCP + OpenAPI 3.0.3 REST server by Linker Technology GmbH.",
   "scripts": {
     "test": "node --test test/mcp.test.mjs"
   },
