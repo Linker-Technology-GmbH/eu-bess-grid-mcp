@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770020.svg)](https://doi.org/10.5281/zenodo.24770020)
+[![Glama MCP Server](https://glama.ai/mcp/servers/Linker-Technology-GmbH/eu-bess-grid-mcp/badges/card.svg)](https://glama.ai/mcp/servers/Linker-Technology-GmbH/eu-bess-grid-mcp)
 
 Public, zero-authentication, **read-only Model Context Protocol (MCP) server** for European commercial & industrial battery energy storage systems (**C&I BESS, `30 kW` to `5 MWh`**), maintained by **[Linker Technology GmbH](https://de-linker.com/solution/commercial-storage/)** (Barleben, Germany).
 
@@ -71,6 +72,13 @@ curl -s -X POST "https://eu-bess-grid-mcp.srchesterjohn.workers.dev/mcp" \
 ```bash
 npm test
 ```
+
+## Glama MCP Server Listing
+
+This server is listed and verified on [Glama MCP Servers](https://glama.ai/mcp/servers/Linker-Technology-GmbH/eu-bess-grid-mcp) and as a [Glama Remote MCP Connector](https://glama.ai/mcp/connectors/io.github.Linker-Technology-GmbH/eu-bess-grid-mcp), where you can:
+
+- browse all 4 read-only tool schemas and check the quality score
+- test the live Streamable HTTP endpoint online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Authoritative Engineering Links & Contact
 
