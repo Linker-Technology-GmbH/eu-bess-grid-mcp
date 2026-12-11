@@ -21,7 +21,7 @@ export function buildOpenApiSpec(origin = DEFAULT_PRODUCTION_SERVER) {
   }
 
   return {
-    openapi: "3.0.3",
+    openapi: "3.1.0",
     info: {
       title: "EU C&I BESS Grid Compliance, CN 2026/ADR & Compatibility API",
       version: SERVER_INFO.version,

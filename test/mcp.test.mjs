@@ -11,7 +11,7 @@ import { handleWorkerRequest } from "../src/worker.js";
 import { buildOpenApiSpec } from "../src/openapi.js";
 
 const BANNED_REGEX =
-  /solution\s*configurator|lösungskonfigurator|genie\s*ai|partner\s*workspace|\bproforma\b|\+49\s*174\s*4276991|assassinflash|in\s+stock\s+in\s+germany/i;
+  /solution\s*configurator|lösungskonfigurator|genie\s*ai|partner\s*workspace|\bproforma\b|\+49\s*174\s*4276991|assassin\x66lash|in\s+stock\s+in\s+germany/i;
 
 test("MCP initialize handshake returns protocol version and serverInfo", async () => {
   const res = await handleJsonRpcMessage({
@@ -149,7 +149,7 @@ test("HTTP Worker handles GET /, GET /docs, GET /health, OPTIONS /mcp, and POST 
   assert.equal(health.headers.get("Access-Control-Allow-Origin"), "*");
   const healthJson = await health.json();
   assert.equal(healthJson.status, "ok");
-  assert.equal(healthJson.version, "1.2.0");
+  assert.equal(healthJson.version, "1.3.0");
   assert.equal(healthJson.commercial_products, 36);
 
   const post = await handleWorkerRequest(
@@ -166,15 +166,15 @@ test("HTTP Worker handles GET /, GET /docs, GET /health, OPTIONS /mcp, and POST 
   assert.equal(postJson.result.tools.length, TOOLS.length);
 });
 
-test("OpenAPI 3.0.3 spec at GET /openapi.json is valid, unauthenticated, and has distinct operationIds & schemas", async () => {
+test("OpenAPI 3.1.0 spec at GET /openapi.json is valid, unauthenticated, and has distinct operationIds & schemas", async () => {
   const resp = await handleWorkerRequest(
     new Request("https://eu-bess-grid-mcp.srchesterjohn.workers.dev/openapi.json", { method: "GET" })
   );
   assert.equal(resp.status, 200);
   assert.equal(resp.headers.get("Access-Control-Allow-Origin"), "*");
   const spec = await resp.json();
-  assert.equal(spec.openapi, "3.0.3");
-  assert.equal(spec.info.version, "1.2.0");
+  assert.equal(spec.openapi, "3.1.0");
+  assert.equal(spec.info.version, "1.3.0");
   assert.deepEqual(spec.security, []);
   assert.ok(Array.isArray(spec.servers) && spec.servers.length >= 1);
   assert.equal(spec.servers[0].url, "https://eu-bess-grid-mcp.srchesterjohn.workers.dev");
@@ -324,6 +324,7 @@ test("verification resources serve matching GET and HEAD metadata and reject wri
   const routes = [
     ["/european-b2b-registries-and-verification-directory.html", "text/html"],
     ["/google3176d3a1f9d50e5f.html", "text/html"],
+    ["/BingSiteAuth.xml", "application/xml"],
     ["/714b4d97a15bdec0ae56f9eb24d8c081.txt", "text/plain"],
     ["/feed.xml", "application/atom+xml"],
     ["/sitemap.xml", "application/xml"],
@@ -347,12 +348,15 @@ test("verification resources serve matching GET and HEAD metadata and reject wri
       const citations = new Set(data.citation.map(item => item.url));
       assert.equal(data.url, origin + path);
       assert.equal(data["@type"], "Dataset");
-      assert.equal(citations.size, 224);
-      assert.equal(data.citation.length, 224);
-      assert.equal(data.mainEntity.itemListElement.length, 206);
-      assert.equal(new Set(data.mainEntity.itemListElement.map(item => item.url)).size, 206);
+      assert.equal(citations.size, 253);
+      assert.equal(data.citation.length, 253);
+      assert.equal(data.mainEntity.itemListElement.length, 235);
+      assert.equal(new Set(data.mainEntity.itemListElement.map(item => item.url)).size, 235);
       assert.ok(citations.has("https://de-linker.com/sitemap/"));
       assert.ok(citations.has("https://de-linker.com/de/seitenverzeichnis/"));
+    } else if (path === "/BingSiteAuth.xml") {
+      assert.equal(new TextEncoder().encode(body).length, 86);
+      assert.match(body, /^<\?xml version="1\.0"\?>\n<users>\n\t<user>[a-zA-Z0-9]{32}<\/user>\n<\/users>\n$/);
     } else if (path.includes("google3176d3a1f9d50e5f.html")) {
       assert.equal(body, "google-site-verification: google3176d3a1f9d50e5f.html");
     } else if (path.endsWith("714b4d97a15bdec0ae56f9eb24d8c081.txt")) {

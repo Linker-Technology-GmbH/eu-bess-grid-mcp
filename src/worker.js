@@ -78,7 +78,7 @@ function htmlResponse(html, status = 200, isHead = false) {
   });
 }
 
-const verificationFooter = `<footer><nav aria-label="Engineering directories"><a href="/european-b2b-registries-and-verification-directory.html">European Verification Directory (206 Records)</a> · <a href="https://de-linker.com/sitemap/" rel="noopener">Full English Site Directory</a> · <a href="https://de-linker.com/de/seitenverzeichnis/" rel="noopener">Deutsches Seitenverzeichnis</a> · <a href="/feed.xml">Atom Feed</a></nav></footer>`;
+const verificationFooter = `<footer><nav aria-label="Engineering directories"><a href="/european-b2b-registries-and-verification-directory.html">European Verification Directory (235 Records)</a> · <a href="https://de-linker.com/sitemap/" rel="noopener">Full English Site Directory</a> · <a href="https://de-linker.com/de/seitenverzeichnis/" rel="noopener">Deutsches Seitenverzeichnis</a> · <a href="/feed.xml">Atom Feed</a></nav></footer>`;
 
 function landingHtml(origin) {
   const mcpEndpoint = `${origin}/mcp`;
@@ -93,7 +93,7 @@ function landingHtml(origin) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EU C&amp;I BESS Grid Compliance &amp; Datasheet MCP + REST API | Linker Technology GmbH</title>
-  <meta name="description" content="Public read-only MCP server and OpenAPI 3.0.3 REST API for European commercial &amp; industrial battery storage (30 kW to 5 MWh): VDE-AR-N 4105/4110, DACH/DK rules, EU CN 2026/ADR, OEM specs, and inverter-battery compatibility." />
+  <meta name="description" content="Public read-only MCP server and OpenAPI 3.1.0 REST API for European commercial &amp; industrial battery storage (30 kW to 5 MWh): VDE-AR-N 4105/4110, DACH/DK rules, EU CN 2026/ADR, OEM specs, and inverter-battery compatibility." />
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
     header { border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 24px; }
@@ -110,7 +110,7 @@ function landingHtml(origin) {
 <body>
   <header>
     <span class="badge">Public Read-Only MCP · Streamable HTTP</span>
-    <span class="badge">OpenAPI 3.0.3 REST · CORS *</span>
+    <span class="badge">OpenAPI 3.1.0 REST · CORS *</span>
     <h1>EU C&amp;I BESS Grid Compliance &amp; Datasheet Reference API &amp; MCP</h1>
     <p>Operated by <strong>Linker Technology GmbH</strong> (Barleben, Germany) for European solar installers, EPC contractors, and commercial energy storage engineers (<code>30 kW - 5 MWh</code>). Authentication: <strong>None required</strong>.</p>
   </header>
@@ -118,7 +118,7 @@ function landingHtml(origin) {
   <h2>1. Endpoints Overview</h2>
   <ul>
     <li><strong>Remote MCP Endpoint:</strong> <code>POST ${mcpEndpoint}</code></li>
-    <li><strong>OpenAPI 3.0.3 Specification:</strong> <a href="${origin}/openapi.json">${origin}/openapi.json</a></li>
+    <li><strong>OpenAPI 3.1.0 Specification:</strong> <a href="${origin}/openapi.json">${origin}/openapi.json</a></li>
     <li><strong>REST API Reference Docs:</strong> <a href="${origin}/docs">${origin}/docs</a></li>
     <li><strong>Health Probe:</strong> <a href="${origin}/health">${origin}/health</a></li>
   </ul>
@@ -173,8 +173,8 @@ function docsHtml(origin) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>REST &amp; OpenAPI 3.0.3 Documentation - EU C&amp;I BESS Reference API</title>
-  <meta name="description" content="Human-readable REST API documentation and OpenAPI 3.0.3 contract for Linker Technology GmbH European C&amp;I BESS grid compliance, CN 2026/ADR, commercial hardware specs, and compatibility checks." />
+  <title>REST &amp; OpenAPI 3.1.0 Documentation - EU C&amp;I BESS Reference API</title>
+  <meta name="description" content="Human-readable REST API documentation and OpenAPI 3.1.0 contract for Linker Technology GmbH European C&amp;I BESS grid compliance, CN 2026/ADR, commercial hardware specs, and compatibility checks." />
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
     code, pre { background: #f1f5f9; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -188,7 +188,7 @@ function docsHtml(origin) {
   </style>
 </head>
 <body>
-  <p><a href="${origin}/">&larr; Back to MCP &amp; API Home</a> · <a href="${origin}/openapi.json">Download OpenAPI 3.0.3 JSON</a></p>
+  <p><a href="${origin}/">&larr; Back to MCP &amp; API Home</a> · <a href="${origin}/openapi.json">Download OpenAPI 3.1.0 JSON</a></p>
   <h1>EU C&amp;I BESS Reference REST API Documentation (v${SERVER_INFO.version})</h1>
   <div class="meta">
     <strong>Base URL:</strong> <code>${origin}</code> &nbsp;|&nbsp;

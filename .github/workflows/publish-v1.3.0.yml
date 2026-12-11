@@ -1,0 +1,39 @@
+name: Publish v1.3.0 eu-bess-grid-mcp release
+on:
+  push:
+    tags:
+      - v1.3.0
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: Chester John
+      GIT_AUTHOR_EMAIL: chester@de-linker.com
+      GIT_COMMITTER_NAME: Chester John
+      GIT_COMMITTER_EMAIL: chester@de-linker.com
+      RELEASE_TITLE: "eu-bess-grid-mcp v1.3.0"
+      RELEASE_NOTES: |
+        The verification directory lists 235 public sources in four groups. Its structured data also cites 18 official engineering pages.
+        
+        [English site directory](https://de-linker.com/sitemap/) · [Deutsches Seitenverzeichnis](https://de-linker.com/de/seitenverzeichnis/) · [Go package documentation](https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-bess-grid-mcp@v1.3.0/mcpgrid)
+        
+        - [GOODWE-ESA-GW125-261-ESA-LCN-G10](https://de-linker.com/product/goodwe-esa-gw125-261-esa-lcn-g10/)
+        - [GOODWE-GW100K-ET-G10](https://de-linker.com/product/goodwe-gw100k-et-g10/)
+        - [PYLONTECH-OPTIM-US-L260-OMNI](https://de-linker.com/product/pylontech-optim-us-l260-omni/)
+        - [SAJ-CB2-100-3-HV5](https://de-linker.com/product/saj-cb2-100-3-hv5/)
+    steps:
+      - name: Publish the verified reference tag
+        shell: bash
+        run: |
+          if gh release view v1.3.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          printf '%s\n' "$RELEASE_NOTES" > "$RUNNER_TEMP/release-notes.md"
+          gh release create v1.3.0 --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$RELEASE_TITLE" --notes-file "$RUNNER_TEMP/release-notes.md"

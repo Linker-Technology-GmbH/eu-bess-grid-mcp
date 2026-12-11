@@ -101,3 +101,7 @@ python3 -m unittest discover -s packages/python/tests
 - **Legal & Privacy**: [Imprint](https://de-linker.com/imprint/) · [Privacy Policy](https://de-linker.com/privacy-policy/) · [Terms of Sale](https://de-linker.com/terms-of-sale/)
 
 *Disclaimer: Engineering reference compiled from published European grid codes, official ZEREZ records, and hosted OEM datasheets. Final grid-connection approval remains exclusively with the local distribution system operator (DSO / VNB) and accredited certifier.*
+
+## Go types and public directory
+
+[Go package v1.3.0](https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-bess-grid-mcp@v1.3.0/mcpgrid) provides typed results for grid queries and catalog records. The [235-record verification directory](https://eu-bess-grid-mcp.srchesterjohn.workers.dev/european-b2b-registries-and-verification-directory.html) lists public records and 18 additional engineering references. [MCP developer portal](https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/) publishes the OpenAPI 3.1 description.
