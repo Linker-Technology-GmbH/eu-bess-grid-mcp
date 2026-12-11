@@ -149,7 +149,7 @@ test("HTTP Worker handles GET /, GET /docs, GET /health, OPTIONS /mcp, and POST 
   assert.equal(health.headers.get("Access-Control-Allow-Origin"), "*");
   const healthJson = await health.json();
   assert.equal(healthJson.status, "ok");
-  assert.equal(healthJson.version, "1.1.0");
+  assert.equal(healthJson.version, "1.2.0");
   assert.equal(healthJson.commercial_products, 36);
 
   const post = await handleWorkerRequest(
@@ -174,7 +174,7 @@ test("OpenAPI 3.0.3 spec at GET /openapi.json is valid, unauthenticated, and has
   assert.equal(resp.headers.get("Access-Control-Allow-Origin"), "*");
   const spec = await resp.json();
   assert.equal(spec.openapi, "3.0.3");
-  assert.equal(spec.info.version, "1.1.0");
+  assert.equal(spec.info.version, "1.2.0");
   assert.deepEqual(spec.security, []);
   assert.ok(Array.isArray(spec.servers) && spec.servers.length >= 1);
   assert.equal(spec.servers[0].url, "https://eu-bess-grid-mcp.srchesterjohn.workers.dev");
@@ -316,5 +316,56 @@ test("Offline fallback serves all tools, CSV resources, and REST routes when ups
   } finally {
     globalThis.fetch = originalFetch;
     clearMemoryCache();
+  }
+});
+
+test("verification resources serve matching GET and HEAD metadata and reject writes", async () => {
+  const origin = "https://eu-bess-grid-mcp.srchesterjohn.workers.dev";
+  const routes = [
+    ["/european-b2b-registries-and-verification-directory.html", "text/html"],
+    ["/google3176d3a1f9d50e5f.html", "text/html"],
+    ["/714b4d97a15bdec0ae56f9eb24d8c081.txt", "text/plain"],
+    ["/feed.xml", "application/atom+xml"],
+    ["/sitemap.xml", "application/xml"],
+    ["/robots.txt", "text/plain"],
+  ];
+  for (const [path, contentType] of routes) {
+    const get = await handleWorkerRequest(new Request(origin + path));
+    const head = await handleWorkerRequest(new Request(origin + path, { method: "HEAD" }));
+    for (const response of [get, head]) {
+      assert.equal(response.status, 200, path);
+      assert.equal(response.headers.get("Content-Type"), contentType + "; charset=utf-8");
+      assert.equal(response.headers.get("Cache-Control"), "public, max-age=3600");
+      assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
+    }
+    const body = await get.text();
+    assert.doesNotMatch(body, BANNED_REGEX, path);
+    assert.equal(await head.text(), "");
+    assert.equal((await handleWorkerRequest(new Request(origin + path, { method: "POST" }))).status, 405);
+    if (path.includes("european-b2b-registries-and-verification-directory.html")) {
+      const data = JSON.parse(body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      const citations = new Set(data.citation.map(item => item.url));
+      assert.equal(data.url, origin + path);
+      assert.equal(data["@type"], "Dataset");
+      assert.equal(citations.size, 224);
+      assert.equal(data.citation.length, 224);
+      assert.equal(data.mainEntity.itemListElement.length, 206);
+      assert.equal(new Set(data.mainEntity.itemListElement.map(item => item.url)).size, 206);
+      assert.ok(citations.has("https://de-linker.com/sitemap/"));
+      assert.ok(citations.has("https://de-linker.com/de/seitenverzeichnis/"));
+    } else if (path.includes("google3176d3a1f9d50e5f.html")) {
+      assert.equal(body, "google-site-verification: google3176d3a1f9d50e5f.html");
+    } else if (path.endsWith("714b4d97a15bdec0ae56f9eb24d8c081.txt")) {
+      assert.equal(body, "714b4d97a15bdec0ae56f9eb24d8c081");
+    } else if (path === "/robots.txt") {
+      assert.equal(body, "User-agent: *\nAllow: /\n\nSitemap: " + origin + "/sitemap.xml\n");
+    }
+  }
+  for (const path of ["/", "/docs"]) {
+    const response = await handleWorkerRequest(new Request(origin + path));
+    const body = await response.text();
+    for (const href of ["/european-b2b-registries-and-verification-directory.html", "/feed.xml", "https://de-linker.com/sitemap/", "https://de-linker.com/de/seitenverzeichnis/"]) {
+      assert.ok(body.includes('href="' + href + '"'), path + " " + href);
+    }
   }
 });

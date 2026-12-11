@@ -341,7 +341,7 @@ export function buildOpenApiSpec(origin = DEFAULT_PRODUCTION_SERVER) {
           properties: {
             status: { type: "string", example: "ok" },
             server: { type: "string" },
-            version: { type: "string", example: "1.1.0" },
+            version: { type: "string", example: SERVER_INFO.version },
             commercial_products: { type: "integer" },
             commercial_compatibility_pairs: { type: "integer" },
             grid_rules_countries: { type: "integer" },

@@ -7,10 +7,11 @@ import {
   queryCompatibilityRest,
 } from "./mcp-core.js";
 import { buildOpenApiSpec } from "./openapi.js";
+import { verificationResources } from "./verification-directory.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, HEAD, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version",
   "Access-Control-Expose-Headers": "Mcp-Session-Id",
 };
@@ -77,6 +78,8 @@ function htmlResponse(html, status = 200, isHead = false) {
   });
 }
 
+const verificationFooter = `<footer><nav aria-label="Engineering directories"><a href="/european-b2b-registries-and-verification-directory.html">European Verification Directory (206 Records)</a> · <a href="https://de-linker.com/sitemap/" rel="noopener">Full English Site Directory</a> · <a href="https://de-linker.com/de/seitenverzeichnis/" rel="noopener">Deutsches Seitenverzeichnis</a> · <a href="/feed.xml">Atom Feed</a></nav></footer>`;
+
 function landingHtml(origin) {
   const mcpEndpoint = `${origin}/mcp`;
   const toolRows = TOOLS.map(
@@ -109,7 +112,7 @@ function landingHtml(origin) {
     <span class="badge">Public Read-Only MCP · Streamable HTTP</span>
     <span class="badge">OpenAPI 3.0.3 REST · CORS *</span>
     <h1>EU C&amp;I BESS Grid Compliance &amp; Datasheet Reference API &amp; MCP</h1>
-    <p>Operated by <strong>Linker Technology GmbH</strong> (Barleben, Germany) for European solar installers, EPC contractors, and commercial energy storage engineers (<code>30 kW – 5 MWh</code>). Authentication: <strong>None required</strong>.</p>
+    <p>Operated by <strong>Linker Technology GmbH</strong> (Barleben, Germany) for European solar installers, EPC contractors, and commercial energy storage engineers (<code>30 kW - 5 MWh</code>). Authentication: <strong>None required</strong>.</p>
   </header>
 
   <h2>1. Endpoints Overview</h2>
@@ -126,7 +129,7 @@ function landingHtml(origin) {
     <tbody>
       <tr><td><code>GET /v1/grid-standards</code></td><td>VDE-AR-N 4105 vs 4110 &amp; DE/AT/CH/DK rules</td><td><a href="${origin}/v1/grid-standards?country=DE">/v1/grid-standards?country=DE</a></td></tr>
       <tr><td><code>GET /v1/customs-adr</code></td><td>EU CN 2026 HS codes &amp; ADR UN 3480/3481 classes</td><td><a href="${origin}/v1/customs-adr">/v1/customs-adr</a></td></tr>
-      <tr><td><code>GET /v1/ci-bess-products</code></td><td>36 commercial 30 kW–5 MWh OEM SKUs &amp; PDFs</td><td><a href="${origin}/v1/ci-bess-products?brand=GoodWe&amp;limit=5">/v1/ci-bess-products?brand=GoodWe</a></td></tr>
+      <tr><td><code>GET /v1/ci-bess-products</code></td><td>36 commercial 30 kW-5 MWh OEM SKUs &amp; PDFs</td><td><a href="${origin}/v1/ci-bess-products?brand=GoodWe&amp;limit=5">/v1/ci-bess-products?brand=GoodWe</a></td></tr>
       <tr><td><code>GET /v1/compatibility</code></td><td>Two-way commercial compatibility &amp; meter/STS rules</td><td><a href="${origin}/v1/compatibility?inverter_query=GW50K-ET-10">/v1/compatibility?inverter_query=GW50K-ET-10</a></td></tr>
     </tbody>
   </table>
@@ -153,12 +156,13 @@ uvx eu-bess-grid-mcp</code></pre>
   <ul>
     <li><a href="https://de-linker.com/eu-grid-compliance/">EU Grid Compliance Hub (de-linker.com)</a></li>
     <li><a href="https://de-linker.com/eu-grid-compliance/vde-ar-n-4105-vs-4110/">VDE-AR-N 4105 vs. VDE-AR-N 4110 Thresholds</a></li>
-    <li><a href="https://de-linker.com/solution/commercial-storage/">Commercial &amp; Industrial Battery Storage (30 kW – 5 MWh)</a></li>
+    <li><a href="https://de-linker.com/solution/commercial-storage/">Commercial &amp; Industrial Battery Storage (30 kW - 5 MWh)</a></li>
     <li><a href="https://de-linker.com/inverter-battery-compatibility/">Inverter &amp; HV Battery Compatibility Matrix</a></li>
     <li><a href="https://doi.org/10.5281/zenodo.24770020">Open CC-BY-4.0 Dataset (CERN Zenodo DOI)</a></li>
     <li><a href="https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp">GitHub Source Repository</a></li>
     <li>B2B Project Engineering Desk: <a href="mailto:chester@de-linker.com">chester@de-linker.com</a> · <a href="https://de-linker.com/contact/">Request Written Quote</a></li>
   </ul>
+${verificationFooter}
 </body>
 </html>`;
 }
@@ -169,7 +173,7 @@ function docsHtml(origin) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>REST &amp; OpenAPI 3.0.3 Documentation — EU C&amp;I BESS Reference API</title>
+  <title>REST &amp; OpenAPI 3.0.3 Documentation - EU C&amp;I BESS Reference API</title>
   <meta name="description" content="Human-readable REST API documentation and OpenAPI 3.0.3 contract for Linker Technology GmbH European C&amp;I BESS grid compliance, CN 2026/ADR, commercial hardware specs, and compatibility checks." />
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
@@ -191,7 +195,7 @@ function docsHtml(origin) {
     <strong>Auth:</strong> <code>None</code> &nbsp;|&nbsp;
     <strong>HTTPS:</strong> <code>Yes</code> &nbsp;|&nbsp;
     <strong>CORS:</strong> <code>Access-Control-Allow-Origin: *</code> &nbsp;|&nbsp;
-    <strong>Scope:</strong> Pure B2B C&amp;I BESS (<code>30 kW – 5 MWh</code>), zero pricing
+    <strong>Scope:</strong> Pure B2B C&amp;I BESS (<code>30 kW - 5 MWh</code>), zero pricing
   </div>
 
   <h2>1. <code>GET /v1/grid-standards</code></h2>
@@ -223,9 +227,9 @@ function docsHtml(origin) {
     <tbody>
       <tr><td><code>brand</code></td><td><code>GoodWe</code>, <code>SAJ</code>, <code>Pylontech</code>, <code>Chint</code></td><td>All</td></tr>
       <tr><td><code>device_class</code></td><td><code>inverters</code>, <code>battery-systems</code>, <code>all-in-one-systems</code>, <code>ems-monitoring</code>, <code>accessories</code></td><td>All</td></tr>
-      <tr><td><code>min_kw</code> / <code>max_kw</code></td><td>Number (nominal AC power in kW)</td><td>—</td></tr>
-      <tr><td><code>min_kwh</code> / <code>max_kwh</code></td><td>Number (usable or nominal energy in kWh)</td><td>—</td></tr>
-      <tr><td><code>query</code></td><td>Model / series / SKU keyword</td><td>—</td></tr>
+      <tr><td><code>min_kw</code> / <code>max_kw</code></td><td>Number (nominal AC power in kW)</td><td>-</td></tr>
+      <tr><td><code>min_kwh</code> / <code>max_kwh</code></td><td>Number (usable or nominal energy in kWh)</td><td>-</td></tr>
+      <tr><td><code>query</code></td><td>Model / series / SKU keyword</td><td>-</td></tr>
       <tr><td><code>limit</code></td><td>Integer <code>1..36</code></td><td><code>10</code></td></tr>
     </tbody>
   </table>
@@ -246,6 +250,7 @@ function docsHtml(origin) {
 
   <h2>5. Authoritative References &amp; Contact</h2>
   <p>Maintained by <strong>Linker Technology GmbH</strong> (Barleben, Germany) · <a href="https://de-linker.com/eu-grid-compliance/">de-linker.com/eu-grid-compliance/</a> · <a href="mailto:chester@de-linker.com">chester@de-linker.com</a></p>
+${verificationFooter}
 </body>
 </html>`;
 }
@@ -287,14 +292,14 @@ export async function handleWorkerRequest(request) {
     return htmlResponse(isHead ? "" : docsHtml(url.origin), 200, isHead);
   }
 
-  if (path === "/robots.txt" && isRead) {
-    return new Response(isHead ? null : "User-agent: *\nAllow: /\n", {
-      status: 200,
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "public, max-age=3600",
-        ...CORS_HEADERS,
-      },
+  const resource = verificationResources.get(path);
+  if (resource) {
+    const headers = { ...CORS_HEADERS, "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS" };
+    if (!isRead) {
+      return new Response(null, { status: 405, headers: { ...headers, Allow: "GET, HEAD, OPTIONS" } });
+    }
+    return new Response(isHead ? null : resource.body, {
+      headers: { ...headers, "Content-Type": resource.contentType, "Cache-Control": "public, max-age=3600" },
     });
   }
 

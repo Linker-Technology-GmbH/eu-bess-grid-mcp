@@ -12,7 +12,7 @@ import {
 export const SERVER_INFO = {
   name: "io.github.Linker-Technology-GmbH/eu-bess-grid-mcp",
   title: "EU C&I BESS Grid Compliance & Datasheet Reference",
-  version: "1.1.0",
+  version: "1.2.0",
   websiteUrl: "https://de-linker.com/eu-grid-compliance/",
   repositoryUrl: "https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp",
   zenodoDoi: "https://doi.org/10.5281/zenodo.24770020",
