@@ -28,7 +28,7 @@ export function buildOpenApiSpec(origin = DEFAULT_PRODUCTION_SERVER) {
       description:
         "Public, zero-authentication, read-only REST & MCP engineering API operated by Linker Technology GmbH (Barleben, Germany) for European commercial and industrial battery energy storage systems (30 kW to 5 MWh). Covers Germany VDE-AR-N 4105/4110/4100/NELEV/ZEREZ-ID thresholds, Austria/Switzerland/Denmark boundaries, EU CN 2026 & ADR transport rules, commercial OEM datasheets (GoodWe, SAJ, Pylontech, Chint), and verified inverter-battery compatibility. Strictly B2B; excludes unit pricing and residential products.",
       contact: {
-        name: "Linker Technology GmbH — B2B Engineering Desk",
+        name: "Linker Technology GmbH - B2B Engineering Desk",
         url: SERVER_INFO.contactUrl,
         email: SERVER_INFO.contactEmail,
       },
