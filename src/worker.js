@@ -78,7 +78,7 @@ function htmlResponse(html, status = 200, isHead = false) {
   });
 }
 
-const verificationFooter = `<footer><nav aria-label="Engineering directories"><a href="/european-b2b-registries-and-verification-directory.html">European Verification Directory (235 Records)</a> · <a href="https://de-linker.com/sitemap/" rel="noopener">Full English Site Directory</a> · <a href="https://de-linker.com/de/seitenverzeichnis/" rel="noopener">Deutsches Seitenverzeichnis</a> · <a href="/feed.xml">Atom Feed</a></nav></footer>`;
+const verificationFooter = `<footer><nav aria-label="Engineering directories"><a href="/european-b2b-registries-and-verification-directory.html">European Verification Directory (232 Records)</a> · <a href="https://de-linker.com/sitemap/" rel="noopener">Full English Site Directory</a> · <a href="https://de-linker.com/de/seitenverzeichnis/" rel="noopener">Deutsches Seitenverzeichnis</a> · <a href="/feed.xml">Atom Feed</a></nav></footer>`;
 
 function landingHtml(origin) {
   const mcpEndpoint = `${origin}/mcp`;

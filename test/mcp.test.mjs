@@ -149,7 +149,7 @@ test("HTTP Worker handles GET /, GET /docs, GET /health, OPTIONS /mcp, and POST 
   assert.equal(health.headers.get("Access-Control-Allow-Origin"), "*");
   const healthJson = await health.json();
   assert.equal(healthJson.status, "ok");
-  assert.equal(healthJson.version, "1.3.0");
+  assert.equal(healthJson.version, "1.3.1");
   assert.equal(healthJson.commercial_products, 36);
 
   const post = await handleWorkerRequest(
@@ -174,7 +174,7 @@ test("OpenAPI 3.1.0 spec at GET /openapi.json is valid, unauthenticated, and has
   assert.equal(resp.headers.get("Access-Control-Allow-Origin"), "*");
   const spec = await resp.json();
   assert.equal(spec.openapi, "3.1.0");
-  assert.equal(spec.info.version, "1.3.0");
+  assert.equal(spec.info.version, "1.3.1");
   assert.deepEqual(spec.security, []);
   assert.ok(Array.isArray(spec.servers) && spec.servers.length >= 1);
   assert.equal(spec.servers[0].url, "https://eu-bess-grid-mcp.srchesterjohn.workers.dev");
@@ -348,10 +348,10 @@ test("verification resources serve matching GET and HEAD metadata and reject wri
       const citations = new Set(data.citation.map(item => item.url));
       assert.equal(data.url, origin + path);
       assert.equal(data["@type"], "Dataset");
-      assert.equal(citations.size, 253);
-      assert.equal(data.citation.length, 253);
-      assert.equal(data.mainEntity.itemListElement.length, 235);
-      assert.equal(new Set(data.mainEntity.itemListElement.map(item => item.url)).size, 235);
+      assert.equal(citations.size, 250);
+      assert.equal(data.citation.length, 250);
+      assert.equal(data.mainEntity.itemListElement.length, 232);
+      assert.equal(new Set(data.mainEntity.itemListElement.map(item => item.url)).size, 232);
       assert.ok(citations.has("https://de-linker.com/sitemap/"));
       assert.ok(citations.has("https://de-linker.com/de/seitenverzeichnis/"));
     } else if (path === "/BingSiteAuth.xml") {

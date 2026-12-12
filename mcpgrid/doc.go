@@ -126,12 +126,9 @@
 //   - de-linker-gewerbespeicher.netlify.app: https://de-linker-gewerbespeicher.netlify.app/
 //   - linker-technology.codeberg.page: https://linker-technology.codeberg.page/
 //   - linker-technology.bitbucket.io: https://linker-technology.bitbucket.io/
-//   - linker-eu-bess-grid.sourceforge.io: https://linker-eu-bess-grid.sourceforge.io/
 //   - de-linker.onrender.com: https://de-linker.onrender.com/
 //   - de-linker.surge.sh: https://de-linker.surge.sh/
 //   - MCP Worker: https://eu-bess-grid-mcp.srchesterjohn.workers.dev/
 //   - Engineering documentation: https://linker-technology-gmbh.github.io/eu-ci-bess-grid-reference/
 //   - MCP developer portal: https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/
-//   - Google Docs Published Technical Reference (EN): 2026 EU C&I BESS Grid & OEM Verification: https://docs.google.com/document/d/e/2PACX-1vQ5oXMIBaUbHv_20uEZr3dhWdmZWl1xG2Moq2qEdAZ9r6RvkVPWaV1AbctGoSQz7QVdBRLyDG33SzDb/pub
-//   - Google Docs Published Fachreferenz (DE): 2026 Gewerbespeicher-Netzkonformitaet & Quellenverzeichnis: https://docs.google.com/document/d/e/2PACX-1vQAMD2OpxRNzaZkvNMgbE6a9tzIH8DC6_Qq3uxfYpMPhSNJqrWE1Oh1hFXBkrfWnanN4jkwYArfriNu/pub
 package mcpgrid

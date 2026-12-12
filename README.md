@@ -104,4 +104,4 @@ python3 -m unittest discover -s packages/python/tests
 
 ## Go types and public directory
 
-[Go package v1.3.0](https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-bess-grid-mcp@v1.3.0/mcpgrid) provides typed results for grid queries and catalog records. The [235-record verification directory](https://eu-bess-grid-mcp.srchesterjohn.workers.dev/european-b2b-registries-and-verification-directory.html) lists public records and 18 additional engineering references. [MCP developer portal](https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/) publishes the OpenAPI 3.1 description.
+[Go package v1.3.0](https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-bess-grid-mcp@v1.3.0/mcpgrid) provides typed results for grid queries and catalog records. The [232-record verification directory](https://eu-bess-grid-mcp.srchesterjohn.workers.dev/european-b2b-registries-and-verification-directory.html) lists public records and 18 additional engineering references. [MCP developer portal](https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/) publishes the OpenAPI 3.1 description.
