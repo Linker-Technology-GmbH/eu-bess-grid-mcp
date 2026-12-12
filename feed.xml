@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/feed.xml</id>
   <title>European storage engineering updates</title>
-  <updated>2026-12-12T00:00:00+08:00</updated>
+  <updated>2026-12-12T11:51:32+08:00</updated>
   <author>
     <name>Linker Technology GmbH</name>
   </author>
@@ -12,7 +12,7 @@
   <entry>
     <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/</id>
     <title>Company and engineering portals</title>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-12T11:51:32+08:00</updated>
     <link rel="alternate" href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/" />
     <content type="html">&lt;ul&gt;
 &lt;li&gt;&lt;a href="https://de-linker.com/sitemap/"&gt;English site directory&lt;/a&gt;&lt;/li&gt;
@@ -28,10 +28,10 @@
   </entry>
   <entry>
     <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html</id>
-    <title>235 public records</title>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <title>232 public records</title>
+    <updated>2026-12-12T11:51:32+08:00</updated>
     <link rel="alternate" href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html" />
-    <content type="html">&lt;p&gt;&lt;a href="https://de-linker.com/sitemap/"&gt;English site directory&lt;/a&gt; · &lt;a href="https://de-linker.com/de/seitenverzeichnis/"&gt;Deutsches Seitenverzeichnis&lt;/a&gt;&lt;/p&gt;&lt;ul&gt;
+    <content type="html">&lt;ul&gt;
 &lt;li&gt;&lt;a href="https://figshare.com/articles/dataset/European_C_I_BESS_Grid_Compliance_Customs_Classification_OEM_Compatibility_Open_Reference_Dataset_2026_/35233933"&gt;Figshare&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://www.a2a-registry.org/agent/com.de_linker.linker"&gt;A2A Registry&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://apis.io/providers/de-linker-com/"&gt;APIs.io&lt;/a&gt;&lt;/li&gt;
@@ -157,7 +157,6 @@
 &lt;li&gt;&lt;a href="https://huggingface.co/spaces/Linker-Technology-GmbH/eu-ci-bess-compliance-navigator"&gt;Hugging Face Static Space (EU C&amp;amp;I BESS Compliance Navigator)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh-eu-ci-bess-compliance-navigator.static.hf.space/"&gt;Hugging Face Static Edge Portal (.static.hf.space)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://context7.com/llmstxt/de-linker_llms-full_txt"&gt;Context7 AI Documentation Index (llms-full.txt)&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://nbviewer.org/github/Linker-Technology-GmbH/eu-ci-bess-grid-reference/blob/main/notebooks/eu-ci-bess-100-261kwh-enwg14a-and-86-registries.ipynb"&gt;Jupyter nbviewer Executed Grid &amp;amp; Registry Notebook&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://colab.research.google.com/github/Linker-Technology-GmbH/eu-ci-bess-grid-reference/blob/main/notebooks/eu-ci-bess-100-261kwh-enwg14a-and-86-registries.ipynb"&gt;Google Colab Interactive Grid &amp;amp; Registry Notebook&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://www.postman.com/linker-technology-4200618/eu-c-i-bess-grid-compliance-api/overview"&gt;Postman Public Workspace (EU C&amp;amp;I BESS Grid Compliance API)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://glama.ai/mcp/connectors/io.github.Linker-Technology-GmbH/eu-bess-grid-mcp"&gt;Glama MCP Connector (eu-bess-grid-mcp)&lt;/a&gt;&lt;/li&gt;
@@ -238,13 +237,8 @@
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh-eu-ci-bess-compliance-navigator.static.hf.space/european-b2b-registries-and-verification-directory.html"&gt;Hugging Face Static Edge Directory (202+ European Records)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://huggingface.co/datasets/Linker-Technology-GmbH/eu-ci-bess-grid-reference/blob/main/data/european-verification-directory-202-records.csv"&gt;Hugging Face Dataset CSV: 202 Verified European B2B &amp;amp; Grid Records&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://delinker.hashnode.dev/enwg-section-14a-solarspitzengesetz-midday-60-export-cap-absorption-bk6-22-300-grid-charge-floor-in-python"&gt;Hashnode: EnWG Section 14a &amp;amp; Solarspitzengesetz 60% Export Cap in Python&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRy0bPlAzFiEXMJeNmhOlePh58yGEXQtGMXf_-_adtpuV2_XaRAuW10UX5MoIGWrkSkt6A6cIn4Lwnk/pubhtml"&gt;Google Sheets Published Master Matrix: European C&amp;amp;I BESS Verification Index&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.google.com/document/d/e/2PACX-1vQ5oXMIBaUbHv_20uEZr3dhWdmZWl1xG2Moq2qEdAZ9r6RvkVPWaV1AbctGoSQz7QVdBRLyDG33SzDb/pub"&gt;Google Docs Published Technical Reference (EN): 2026 EU C&amp;amp;I BESS Grid &amp;amp; OEM Verification&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://docs.google.com/document/d/e/2PACX-1vQAMD2OpxRNzaZkvNMgbE6a9tzIH8DC6_Qq3uxfYpMPhSNJqrWE1Oh1hFXBkrfWnanN4jkwYArfriNu/pub"&gt;Google Docs Published Fachreferenz (DE): 2026 Gewerbespeicher-Netzkonformitaet &amp;amp; Quellenverzeichnis&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://linker-technology.bitbucket.io/"&gt;Bitbucket Static Edge Portal: EU C&amp;amp;I BESS Grid Reference (EN)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://linker-technology.bitbucket.io/european-b2b-registries-and-verification-directory.html"&gt;Bitbucket Static Edge Directory: European B2B Registries &amp;amp; References&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://linker-eu-bess-grid.sourceforge.io/"&gt;SourceForge Project Web Portal: EU C&amp;amp;I BESS Grid Reference (EN)&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://linker-eu-bess-grid.sourceforge.io/european-b2b-registries-and-verification-directory.html"&gt;SourceForge Project Web Directory: European B2B Registries &amp;amp; References&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://eu-ci-bess-grid.pages.dev/"&gt;Cloudflare Pages English Static Portal: EU C&amp;amp;I BESS Grid&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://eu-ci-bess-grid.pages.dev/european-b2b-registries-and-verification-directory.html"&gt;Cloudflare Pages English Directory: European B2B Registries &amp;amp; References&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://de-linker-gewerbespeicher.pages.dev/"&gt;Cloudflare Pages DACH Portal: Gewerbespeicher &amp;amp; EU-Netzkonformitaet (DE)&lt;/a&gt;&lt;/li&gt;
@@ -267,12 +261,15 @@
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh.github.io/eu-ci-bess-grid-reference/cn2026-adr-customs/"&gt;GitHub Project Pages: EU CN 2026 Tariff &amp;amp; ADR UN 3480/3536 Classification&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/"&gt;GitHub Project Pages Developer Portal: EU BESS Grid MCP &amp;amp; OpenAPI 3.1&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html"&gt;GitHub Project Pages MCP Verification Directory&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-bess-grid-mcp@v1.3.0/mcpgrid"&gt;Go Official Package Docs (pkg.go.dev): eu-bess-grid-mcp@v1.3.0/mcpgrid (106 Canonical Links)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Linker-Technology-GmbH/eu-ci-bess-grid-reference/releases/tag/v0.1.2"&gt;GitHub Official Release: eu-ci-bess-grid-reference v0.1.2&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp/releases/tag/v1.3.0"&gt;GitHub Official Release: eu-bess-grid-mcp v1.3.0&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</content>
   </entry>
   <entry>
     <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html#equipment</id>
     <title>Grid requirements and equipment references</title>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-12T11:51:32+08:00</updated>
     <link rel="alternate" href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html#equipment" />
     <content type="html">&lt;ul&gt;
 &lt;li&gt;&lt;a href="https://de-linker.com/"&gt;Company and engineering portal&lt;/a&gt;&lt;/li&gt;
@@ -306,11 +303,11 @@
   <entry>
     <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html#mirrors</id>
     <title>Technical publications and tools</title>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-12T11:51:32+08:00</updated>
     <link rel="alternate" href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/european-b2b-registries-and-verification-directory.html#mirrors" />
     <content type="html">&lt;ul&gt;
 &lt;li&gt;&lt;a href="https://pkg.go.dev/github.com/Linker-Technology-GmbH/eu-ci-bess-grid-reference@v0.1.1/bessgrid"&gt;Go package&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://nbviewer.org/github/Linker-Technology-GmbH/eu-ci-bess-grid-reference/blob/main/notebooks/eu-ci-bess-100-261kwh-enwg14a-and-86-registries.ipynb"&gt;Jupyter nbviewer&lt;/a&gt;&lt;/li&gt;
+
 &lt;li&gt;&lt;a href="https://eu-ci-bess-grid-reference.readthedocs.io/en/latest/"&gt;Read the Docs&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://sites.google.com/view/linker-technology-gmbh"&gt;Google Sites (EN)&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://sites.google.com/view/de-linker-gewerbespeicher"&gt;Google Sites (DE)&lt;/a&gt;&lt;/li&gt;
@@ -332,7 +329,7 @@
   <entry>
     <id>https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/podcast.xml</id>
     <title>Bilingual engineering podcast</title>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-12T11:51:32+08:00</updated>
     <link rel="alternate" href="https://linker-technology-gmbh.github.io/eu-bess-grid-mcp/podcast.xml" />
     <content type="html">&lt;ul&gt;
 &lt;li&gt;&lt;a href="https://linker-technology-gmbh.github.io/podcast.xml"&gt;Podcast feed&lt;/a&gt;&lt;/li&gt;
