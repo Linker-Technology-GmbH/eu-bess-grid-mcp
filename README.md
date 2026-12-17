@@ -1,5 +1,7 @@
 # EU C&I BESS Grid Compliance & Datasheet Reference MCP + REST API
 
+**[Linker Technology GmbH (EN)](https://de-linker.com/)** · **[Deutsches Portal (DE)](https://de-linker.com/de/)** · [English Site Directory](https://de-linker.com/sitemap/) · [Deutsches Seitenverzeichnis](https://de-linker.com/de/seitenverzeichnis/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770020.svg)](https://doi.org/10.5281/zenodo.24770020)
 [![Glama MCP Server](https://glama.ai/mcp/servers/Linker-Technology-GmbH/eu-bess-grid-mcp/badges/card.svg)](https://glama.ai/mcp/servers/Linker-Technology-GmbH/eu-bess-grid-mcp)
